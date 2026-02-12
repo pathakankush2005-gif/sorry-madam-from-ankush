@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorry Madam Ji</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+    overflow:hidden;
+}
+
+.container{
+    text-align:center;
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.2);
+    animation:fadeIn 1.5s ease-in-out;
+    width:90%;
+    max-width:500px;
+}
+
+h1{
+    font-size:32px;
+    color:#ff4d6d;
+    margin-bottom:15px;
+}
+
+p{
+    font-size:18px;
+    color:#444;
+    margin-bottom:25px;
+}
+
+button{
+    padding:12px 20px;
+    margin:10px;
+    border:none;
+    border-radius:30px;
+    background:#ff4d6d;
+    color:white;
+    font-size:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#e63956;
+    transform:scale(1.1);
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(30px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+.heart{
+    position:absolute;
+    color:#ff4d6d;
+    font-size:20px;
+    animation:float 4s linear infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(0); opacity:1;}
+    100%{transform:translateY(-800px); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="mainScreen">
+    <h1>I'm Really Sorry Madam Ji 🙏</h1>
+    <p>
+        Madam Ji meri galti ki maafi to nahi hai,  
+        but please maaf kar dijiye.  
+        Aap mere liye bahut important hain is nacheej ko maaf kar do.
+    </p>
+    <button onclick="forgive()">Ha Maaf Kiya</button>
+    <button onclick="notForgive()">Nahi Karungi</button>
+</div>
+
+<div class="container" id="secondScreen" style="display:none;">
+    <h1>Kar bhi do 🥺</h1>
+    <p>Itna kisi se gussa nahi hote...</p>
+    <button onclick="finalForgive()">Achchha Maaf Kar Rahi Hu</button>
+</div>
+
+<div class="container" id="thankYouScreen" style="display:none;">
+    <h1>Thank You Meri Madam Ji ❤️</h1>
+    <p>Aap Mujhe maaf karogi yahi ummeed thi Priya Madam🥰💖</p>
+</div>
+
+<script>
+
+function forgive(){
+    document.getElementById("mainScreen").style.display="none";
+    document.getElementById("thankYouScreen").style.display="block";
+    showHearts();
+}
+
+function notForgive(){
+    document.getElementById("mainScreen").style.display="none";
+    document.getElementById("secondScreen").style.display="block";
+}
+
+function finalForgive(){
+    document.getElementById("secondScreen").style.display="none";
+    document.getElementById("thankYouScreen").style.display="block";
+    showHearts();
+}
+
+function showHearts(){
+    for(let i=0;i<30;i++){
+        let heart = document.createElement("div");
+        heart.innerHTML="❤";
+        heart.classList.add("heart");
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.animationDuration=(Math.random()*2+3)+"s";
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{
+            heart.remove();
+        },4000);
+    }
+}
+
+</script>
+
+</body>
+</html>
